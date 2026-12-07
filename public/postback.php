@@ -1,5 +1,5 @@
 <?php
-// Moonetix postback endpoint. Save this URL on the Postback page of your Moonetix dashboard:
+// Moonetix postback endpoint. Save this URL in the Postback section of your offerwall in the Moonetix dashboard:
 // https://YOUR_DOMAIN/postback.php?tx={transaction_id}&user={user_id}&reward={reward}&status={status}&offer={offer_name}&hash={hash}
 declare(strict_types=1);
 

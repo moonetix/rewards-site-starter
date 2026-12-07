@@ -53,7 +53,7 @@ php -S 127.0.0.1:8000 -t public
 
 Open http://127.0.0.1:8000, sign up with the email you put in `ADMIN_EMAILS`, and you have an admin account.
 
-In production, point the web server's document root at `public/` (never at the project root), serve it over https, and keep `data/` writable by PHP and outside the web root. Then save this postback URL on the Postback page of your Moonetix dashboard:
+In production, point the web server's document root at `public/` (never at the project root), serve it over https, and keep `data/` writable by PHP and outside the web root. Then save this postback URL in the Postback section of your offerwall in the Moonetix dashboard:
 
 ```text
 https://YOUR_DOMAIN/postback.php?tx={transaction_id}&user={user_id}&reward={reward}&status={status}&offer={offer_name}&hash={hash}
@@ -62,7 +62,7 @@ https://YOUR_DOMAIN/postback.php?tx={transaction_id}&user={user_id}&reward={rewa
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `MOONETIX_APP_ID`, `MOONETIX_LINK_SALT` | | From Offerwalls, your offerwall, Integration |
-| `MOONETIX_POSTBACK_KEY` | | From the Postback page |
+| `MOONETIX_POSTBACK_KEY` | | From the Postback section of your offerwall |
 | `ADMIN_EMAILS` | | Comma-separated accounts that may open `/admin.php` |
 | `CURRENCY_NAME`, `SITE_NAME` | `Coins`, `Rewards Starter` | Shown on every page |
 | `REDEEM_MIN_COINS` | `1000` | Smallest request |
@@ -126,7 +126,7 @@ npx github:moonetix/postback-tester --preset moonetix \
 With Moonetix:
 
 1. Offerwalls, your offerwall, Integration: under Integration status, **Check a link** and **Test a link** for your account ID must match the iframe `src` on `/earn.php`.
-2. Click **Send a test postback**, or use the Postback page. The endpoint answers `test postback, not credited`. To see a test credit in your balance, set `MOONETIX_CREDIT_TEST_POSTBACKS=true` for a moment and send it to your own account ID.
+2. Click **Send a test postback**, or use the Postback section. The endpoint answers `test postback, not credited`. To see a test credit in your balance, set `MOONETIX_CREDIT_TEST_POSTBACKS=true` for a moment and send it to your own account ID.
 3. Every attempt and your server's answer is listed under Reports, Postbacks.
 4. Remove test rewards before launch, and open the offerwall from a normal home or mobile connection: VPNs and data center networks see a block page.
 
